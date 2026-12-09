@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="smallyu 的 V2EX 互动归档，收录 2019–2025 年间备份中的主题、回复和收藏。">
+  <meta name="theme-color" content="#f4f2e9">
+  <title>V2EX 互动归档 · smallyu</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./archive.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#records">跳到归档记录</a>
+  <header class="masthead shell">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">V</span> smallyu<span class="brand-divider" aria-hidden="true">/</span> V2EX</a>
+    <a class="profile" href="https://www.v2ex.com/member/smallyu">V2EX 个人主页 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="archive-date">备份于 <time datetime="2025-11-03">2025.11.03</time></p>
+        <h1 id="title"><span lang="en">V2EX</span> 互动归档</h1>
+        <p class="intro">smallyu 在 V2EX 发过的主题、写过的回复和收藏的帖子。</p>
+      </div>
+    </section>
+
+    <div class="archive">
+      <aside aria-label="归档类别">
+        <nav class="categories" aria-label="分类">
+          <a data-category="topics" href="?type=topics" aria-current="page"><span>发布的主题</span><span class="count">66</span></a>
+          <a data-category="replies" href="?type=replies"><span>写过的回复</span><span class="count">523</span></a>
+          <a data-category="favorites" href="?type=favorites"><span>收藏的主题</span><span class="count">8</span></a>
+        </nav>
+      </aside>
+
+      <section class="records" id="records" aria-labelledby="results-title" tabindex="-1">
+        <div class="section-header">
+          <h2 id="results-title">发布的主题</h2>
+          <p id="results-count" role="status" aria-atomic="true">正在载入归档…</p>
+        </div>
+        <form id="filters" class="filters" aria-label="筛选记录" hidden>
+          <label class="search"><span>关键词</span><input type="search" name="q" placeholder="搜索标题、正文或作者" autocomplete="off"></label>
+          <label><span>年份</span><select name="year"><option value="">全部年份</option></select></label>
+          <label><span>节点</span><select name="node"><option value="">全部节点</option></select></label>
+          <button class="clear" type="reset">清除筛选</button>
+        </form>
+        <noscript><p>请启用 JavaScript 浏览和搜索记录。<a href="./archive.json">查看归档数据</a></p></noscript>
+        <ul id="entries" class="entries"></ul>
+        <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
+          <a data-step="-1" href="?page=1">上一页</a>
+          <span id="page-number"></span>
+          <a data-step="1" href="?page=2">下一页</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <span>2019–2025 · smallyu 的 V2EX 归档</span>
+    <a href="https://github.com/smallyunet/v2ex-archive">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <template id="entry-template">
+    <li class="entry">
+      <div class="entry-meta"><time></time><span class="node"></span><span class="entry-author"></span></div>
+      <h3><a class="topic-link"><span></span> <span aria-hidden="true">↗</span></a></h3>
+      <p class="reply-body" hidden></p>
+      <p class="reply-count" hidden></p>
+    </li>
+  </template>
+</body>
+</html>
