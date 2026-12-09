@@ -86,6 +86,21 @@ input, select, .clear { width: 100%; min-height: 44px; border: 1px solid #a4ac9b
 .topic-link:hover { color: var(--accent); text-decoration: underline; }
 .reply-body { max-width: 70ch; margin: .25rem 0 .45rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reply-count { margin: 0; color: var(--muted); font-size: .82rem; }
+.topic-body { margin-top: .25rem; }
+.topic-body > summary { width: fit-content; padding-block: .6rem; min-height: 44px; color: var(--accent); font-size: .88rem; cursor: pointer; }
+.topic-body > summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.topic-content { max-width: 75ch; padding: .75rem clamp(.75rem, 2vw, 1.25rem); border-inline-start: 2px solid var(--line); background: var(--surface); overflow-wrap: anywhere; overflow-x: auto; }
+.topic-content > :first-child { margin-block-start: 0; }
+.topic-content > :last-child { margin-block-end: 0; }
+.topic-content h1, .topic-content h2 { font-size: 1.25rem; letter-spacing: normal; }
+.topic-content h3 { margin-block: 1em; }
+.topic-content img { max-width: 100%; height: auto; }
+.topic-content pre { overflow-x: auto; padding: .75rem; background: var(--paper); }
+.topic-content code { font-family: var(--mono); font-size: .9em; }
+.topic-content blockquote { margin-inline: 0; padding-inline-start: .85rem; border-inline-start: 2px solid var(--line); }
+.topic-content table { border-collapse: collapse; }
+.topic-content :is(td, th) { border: 1px solid var(--line); padding: .25rem .5rem; }
+.body-unavailable { margin: .35rem 0 0; color: var(--muted); font-size: .82rem; }
 .pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .5rem 1.05rem; margin-top: 1.25rem; font-size: .9rem; }
 .pagination a { display: inline-grid; place-items: center; min-height: 44px; min-width: 62px; }
 .pagination a[aria-disabled] { color: var(--muted); text-decoration: none; }

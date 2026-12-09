@@ -65,6 +65,17 @@ function entryElement(record, type) {
     count.textContent = record.replies + ' 条回复' + (record.votes ? ' · ' + record.votes + ' 票' : '');
     count.hidden = false;
   }
+  if (type === 'topics') {
+    if (record.body) {
+      const details = entry.querySelector('.topic-body');
+      details.hidden = false;
+      const content = details.querySelector('.topic-content');
+      // The archived markup is sanitized before it is added to archive.json.
+      content.innerHTML = record.body.html;
+    } else {
+      entry.querySelector('.body-unavailable').hidden = false;
+    }
+  }
   return entry;
 }
 
@@ -91,7 +102,7 @@ function render({ replace = false, focus = false } = {}) {
   const matches = rows.filter(row => {
     if (state.year && !row.date.startsWith(state.year + '-')) return false;
     if (state.node && row.node !== state.node) return false;
-    const searchable = [row.title, row.text, row.author, row.node].join(' ').toLowerCase();
+    const searchable = [row.title, row.text, row.body?.text, row.author, row.node].join(' ').toLowerCase();
     return terms.every(term => searchable.includes(term));
   });
 
