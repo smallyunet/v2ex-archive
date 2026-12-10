@@ -1,4 +1,3 @@
-const PAGE_SIZE = 20;
 const categories = [...document.querySelectorAll('[data-category]')];
 const form = document.querySelector('#filters');
 const { q: search, year, node } = form.elements;
@@ -6,22 +5,18 @@ const list = document.querySelector('#entries');
 const section = document.querySelector('#records');
 const status = document.querySelector('#results-count');
 const heading = document.querySelector('#results-title');
-const pagination = document.querySelector('#pagination');
 const template = document.querySelector('#entry-template');
-const pageLinks = [...pagination.querySelectorAll('[data-step]')];
 let archive;
 
 function readLocation() {
   const params = new URLSearchParams(location.search);
   const type = categories.some(link => link.dataset.category === params.get('type'))
     ? params.get('type') : 'topics';
-  const page = Number(params.get('page'));
   return {
     type,
     q: params.get('q') ?? '',
     year: params.get('year') ?? '',
     node: params.get('node') ?? '',
-    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
   };
 }
 
@@ -31,7 +26,6 @@ function stateURL(state) {
   if (state.q) params.set('q', state.q);
   if (state.year) params.set('year', state.year);
   if (state.node) params.set('node', state.node);
-  if (state.page > 1) params.set('page', state.page);
   const query = params.toString();
   return location.pathname + (query ? '?' + query : '');
 }
@@ -106,31 +100,14 @@ function render({ replace = false, focus = false } = {}) {
     return terms.every(term => searchable.includes(term));
   });
 
-  const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-  state.page = Math.min(state.page, pages);
-  if (replace || state.page !== readLocation().page) history.replaceState(null, '', stateURL(state));
-  const offset = (state.page - 1) * PAGE_SIZE;
-  list.replaceChildren(...matches.slice(offset, offset + PAGE_SIZE).map(row => entryElement(row, state.type)));
-  status.textContent = matches.length
-    ? '第 ' + (offset + 1) + '–' + Math.min(offset + PAGE_SIZE, matches.length) + ' 条，共 ' + matches.length + ' 条'
-    : '没有符合条件的记录';
-  pagination.hidden = pages === 1;
-  document.querySelector('#page-number').textContent = state.page + ' / ' + pages;
-  for (const link of pageLinks) {
-    const page = state.page + Number(link.dataset.step);
-    if (page < 1 || page > pages) {
-      link.removeAttribute('href');
-      link.setAttribute('aria-disabled', 'true');
-    } else {
-      link.href = stateURL({ ...state, page });
-      link.removeAttribute('aria-disabled');
-    }
-  }
+  if (replace) history.replaceState(null, '', stateURL(state) + location.hash);
+  list.replaceChildren(...matches.map(row => entryElement(row, state.type)));
+  status.textContent = matches.length ? '共 ' + matches.length + ' 条' : '没有符合条件的记录';
   if (focus) section.focus();
 }
 
 function applyFilters() {
-  const state = { ...readLocation(), q: search.value, year: year.value, node: node.value, page: 1 };
+  const state = { ...readLocation(), q: search.value, year: year.value, node: node.value };
   history.replaceState(null, '', stateURL(state));
   render();
 }
@@ -159,13 +136,13 @@ try {
     search.focus();
   });
 
-  for (const link of [...categories, ...pageLinks]) {
+  for (const link of categories) {
     link.addEventListener('click', event => {
-      if (!link.hasAttribute('href') || event.button !== 0 ||
+      if (event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       history.pushState(null, '', link.href);
-      render({ focus: Boolean(link.dataset.step) || window.matchMedia('(max-width: 760px)').matches });
+      render({ focus: true });
     });
   }
   window.addEventListener('popstate', () => render());
