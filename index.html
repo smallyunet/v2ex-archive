@@ -25,16 +25,19 @@
     </nav>
 
     <section class="records" id="records" aria-labelledby="results-title" tabindex="-1">
-      <div class="section-header">
-        <h2 id="results-title">发布的主题</h2>
+      <div class="archive-tools">
+        <h2 id="results-title" class="visually-hidden">发布的主题</h2>
         <p id="results-count" role="status" aria-atomic="true">正在载入归档…</p>
+        <details class="filter-panel" hidden>
+          <summary>搜索与筛选</summary>
+          <form id="filters" class="filters" aria-label="筛选记录">
+            <label class="search"><span>关键词</span><input type="search" name="q" placeholder="搜索标题、正文或作者" autocomplete="off"></label>
+            <label><span>年份</span><select name="year"><option value="">全部年份</option></select></label>
+            <label><span>节点</span><select name="node"><option value="">全部节点</option></select></label>
+            <button class="clear" type="reset">清除筛选</button>
+          </form>
+        </details>
       </div>
-      <form id="filters" class="filters" aria-label="筛选记录" hidden>
-        <label class="search"><span>关键词</span><input type="search" name="q" placeholder="搜索标题、正文或作者" autocomplete="off"></label>
-        <label><span>年份</span><select name="year"><option value="">全部年份</option></select></label>
-        <label><span>节点</span><select name="node"><option value="">全部节点</option></select></label>
-        <button class="clear" type="reset">清除筛选</button>
-      </form>
       <noscript><p>请启用 JavaScript 浏览和搜索记录。<a href="./archive.json">查看归档数据</a></p></noscript>
       <ul id="entries" class="entries"></ul>
     </section>
@@ -46,10 +49,12 @@
 
   <template id="entry-template">
     <li class="entry">
-      <div class="entry-meta"><time></time><span class="node"></span><span class="entry-author"></span></div>
-      <h3><a class="topic-link"><span></span> <span aria-hidden="true">↗</span></a></h3>
+      <div class="entry-heading">
+        <h3><a class="topic-link"></a></h3>
+        <time></time>
+      </div>
+      <div class="entry-meta"><span class="node"></span><span class="entry-author"></span><span class="reply-count" hidden></span></div>
       <p class="reply-body" hidden></p>
-      <p class="reply-count" hidden></p>
       <details class="topic-body" hidden>
         <summary>阅读正文</summary>
         <div class="topic-content"></div>

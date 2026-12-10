@@ -1,5 +1,6 @@
 const categories = [...document.querySelectorAll('[data-category]')];
 const form = document.querySelector('#filters');
+const filterPanel = form.closest('.filter-panel');
 const { q: search, year, node } = form.elements;
 const list = document.querySelector('#entries');
 const section = document.querySelector('#records');
@@ -49,7 +50,7 @@ function entryElement(record, type) {
 
   const topicLink = entry.querySelector('.topic-link');
   topicLink.href = record.url;
-  topicLink.firstElementChild.textContent = record.title;
+  topicLink.textContent = record.title;
   const body = entry.querySelector('.reply-body');
   const count = entry.querySelector('.reply-count');
   if (type === 'replies') {
@@ -117,7 +118,9 @@ try {
   if (!response.ok) throw new Error('HTTP ' + response.status);
   archive = await response.json();
   render({ replace: true });
-  form.hidden = false;
+  filterPanel.hidden = false;
+  const initialState = readLocation();
+  filterPanel.open = Boolean(initialState.q || initialState.year || initialState.node);
 
   search.addEventListener('input', event => {
     if (!event.isComposing) applyFilters();
