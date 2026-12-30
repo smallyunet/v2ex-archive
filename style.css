@@ -1,6 +1,8 @@
 :root {
+  --quiet: #70757b;
+  --separator: #e9ebed;
   color-scheme: light dark;
-  --ink: #202933;
+  --ink: #181818;
   --muted: #596b7c;
   --paper: #fff;
   --blue: #285f94;
@@ -9,6 +11,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --quiet: #9ba1a9;
+    --separator: #30343a;
     --ink: #e6ebf1;
     --muted: #a1b2c2;
     --paper: #161a1f;
@@ -57,16 +61,15 @@ input { width: 100%; color: var(--ink) }
 input::placeholder { color: var(--muted) }
 select { max-width: 35%; width: 145px }
 #status { padding: 12px 0 }
-article { border-bottom: 1px solid var(--line); padding: 26px 0 30px; scroll-margin-top: 12px; overflow-wrap: anywhere }
-.meta { font-size: 13px; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; font-variant-numeric: tabular-nums }
-.meta a { color: inherit }
-.meta a:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 9px 2px 0; border-radius: 50%; background: var(--blue) }
+article { border-bottom: 1px solid var(--separator); padding: 26px 0 30px; scroll-margin-top: 12px; overflow-wrap: anywhere }
+.meta { font-size: 12px; color: var(--quiet); flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-variant-numeric: tabular-nums }
+.meta a { color: inherit; line-height: 32px }
 .meta a:last-child { margin-left: auto }
 :target .meta a:first-child { color: var(--blue); font-weight: bold }
 h2 { font-size: 19px; font-weight: 620; line-height: 1.55; margin-bottom: 9px }
 h2 button { text-align: left; color: inherit; min-height: 0; overflow-wrap: anywhere }
 h2 button:hover { color: var(--blue); text-decoration: none }
-.preview { color: var(--muted) }
+.notice { color: var(--muted); font-size: 14px }
 .full, .reply { font-size: 17px; line-height: 1.85 }
 .reply, .plain { white-space: pre-wrap }
 .full p + p { margin-top: .8em }
@@ -76,8 +79,9 @@ h2 button:hover { color: var(--blue); text-decoration: none }
 .full ul, .full ol { padding-left: 1.4em }
 .actions { gap: 18px; flex-wrap: wrap; margin-top: 8px; font-size: 13px }
 .actions button { min-height: 32px }
-.context { border-left: 2px solid var(--line); padding-left: 13px; margin-bottom: 14px; color: var(--muted); font-size: 14px }
-.context a { color: inherit; font-weight: 550 }
+.context { margin-top: 12px; color: var(--muted); font-size: 13px }
+.context a { color: inherit }
+.context::before { content: "回复于 " }
 .context summary { font-size: 13px; cursor: pointer; width: fit-content; margin-top: 4px }
 .context p { margin-top: 5px }
 .gallery { flex-wrap: wrap; margin-top: 14px; gap: 7px }
@@ -111,11 +115,12 @@ footer { padding-top: 22px }
 @media (min-width: 960px) {
   .layout {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: 40px;
-    border-top: 1px solid var(--line);
-    margin-top: 20px;
-    padding-top: 24px;
+    /* Keep the feed centered and borrow space from the left margin. */
+    --gutter: clamp(140px, 50vw - 390px, 200px);
+    margin-inline-start: calc(-1 * var(--gutter));
+    grid-template-columns: calc(var(--gutter) - 32px) minmax(0, 1fr);
+    column-gap: 32px;
+    margin-top: 32px;
   }
   .rail {
     position: sticky;
@@ -124,8 +129,7 @@ footer { padding-top: 22px }
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
     scrollbar-width: thin;
-    padding-right: 30px;
-    border-right: 1px solid var(--line);
+    padding-right: 4px;
     font-variant-numeric: tabular-nums;
   }
   .rail #years, .rail #categories {
@@ -133,7 +137,7 @@ footer { padding-top: 22px }
     margin: 0;
     border: none;
     overflow: visible;
-    font-size: 15px;
+    font-size: 14px;
   }
   .rail #years > a, .rail #categories > a {
     display: flex;
@@ -141,28 +145,30 @@ footer { padding-top: 22px }
     justify-content: space-between;
     width: 100%;
     line-height: 38px;
-    padding: 0 10px 0 16px;
-    color: var(--muted);
+    padding: 0 8px;
+    color: var(--quiet);
     text-decoration: none;
     outline-offset: -2px;
   }
   .rail #years small, .rail #categories small {
     display: inline;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
   }
   .rail #years a[aria-current], .rail #categories a[aria-current] {
-    box-shadow: inset 2px 0 var(--blue);
+    box-shadow: none;
     color: var(--blue);
     font-weight: 650;
     text-decoration: none;
   }
   .rail nav a:hover { color: var(--blue) }
+  .rail small { opacity: 0 }
+  .rail :is(a, button):is(:hover, :focus-visible) small { opacity: 1 }
   .date-year { display: none }
   .feed { min-width: 0 }
-  body { width: min(1040px, 100% - 48px); padding-top: 36px }
+  body { width: min(740px, 100% - 320px); padding-top: 36px }
   .rail #categories { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line) }
-  .full, .reply { font-size: 16px; line-height: 1.75 }
-  article { padding: 20px 0 26px }
-  #status { padding: 8px 0 0 }
+  .full, .reply, .preview { font-size: 18px; line-height: 1.85 }
+  article { padding: 28px 0 20px }
+  #status { padding: 8px 0 0; font-size: 12px; color: var(--quiet) }
 }

@@ -53,7 +53,7 @@ function topic(article, row) {
   article.append(heading);
   if (!row.body) {
     heading.textContent = row.title;
-    article.append(el('p', row.notice, 'preview'));
+    article.append(el('p', row.notice, 'notice'));
     return;
   }
   const full = el('div', '', 'full');
@@ -100,14 +100,14 @@ function reply(article, row, url) {
   for (const piece of row.text.split(/(https?:\/\/[\x21-\x7e]+)/g)) {
     body.append(/^https?:/.test(piece) ? link(piece, piece) : piece);
   }
-  article.append(reference, body, gallery(row));
+  article.append(body, gallery(row), reference);
 }
 
 function entry(row, type, related) {
   const article = el('article');
   article.id = anchor(row, type);
   const base = 'https://www.v2ex.com/t/' + topicId(row);
-  const meta = el('header', '', 'meta');
+  const meta = el('div', '', 'meta');
   const stamp = link('', address({type}, article.id));
   stamp.title = '此条归档的永久链接';
   const time = el('time');
@@ -121,7 +121,6 @@ function entry(row, type, related) {
   if (row.floor) meta.append(el('span', '#' + row.floor));
   const source = row.replyId ? base + (row.page ? '?p=' + row.page : '') + '#' + row.replyId : base;
   meta.append(link(row.replyId ? '原回复 ↗' : '原帖 ↗', source));
-  article.append(meta);
   if (type === 'replies') {
     reply(article, row, base);
     if (related.length > 1) {
@@ -130,6 +129,7 @@ function entry(row, type, related) {
       article.append(actions);
     }
   } else topic(article, row);
+  article.append(meta);
   return article;
 }
 
