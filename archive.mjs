@@ -138,7 +138,10 @@ function render() {
   const rows = archive[type];
   const years = [...new Set(rows.map(row => row.date.slice(0, 4)))].sort().reverse();
   const nodes = [...new Set(rows.map(row => row.node))].sort((a,b) => a.localeCompare(b, 'zh-CN'));
-  const year = years.includes(params.get('year')) ? params.get('year') : '';
+  const target = location.hash && rows.find(row => anchor(row, type) === location.hash.slice(1));
+  const year = target ? target.date.slice(0, 4) :
+    (years.includes(params.get('year')) ? params.get('year') : years[0]);
+  form.dataset.year = year;
   const activeNode = nodes.includes(params.get('node')) ? params.get('node') : '';
   if (q.value !== (params.get('q') || '')) q.value = params.get('q') || '';
   if (node.dataset.type !== type) {
@@ -146,14 +149,14 @@ function render() {
     node.dataset.type = type;
   }
   node.value = activeNode;
-  form.querySelector('button').hidden = !(year || activeNode || q.value);
+  form.querySelector('button').hidden = !(activeNode || q.value);
   for (const a of categories) {
     a.querySelector('small').textContent = archive[a.dataset.category].length;
     if (a.dataset.category === type) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  $('#years').replaceChildren(...['', ...years].map(value => {
-    const a = link(value || '全部', address({type, year:value, q:q.value, node:activeNode}));
+  $('#years').replaceChildren(...years.map(value => {
+    const a = link(value, address({type, year:value, q:q.value, node:activeNode}));
     if (year === value) a.setAttribute('aria-current', 'page');
     return a;
   }));
@@ -181,13 +184,13 @@ function render() {
 
 function filter() {
   const params = new URLSearchParams(location.search);
-  history.replaceState(null, '', address({type:params.get('type') || 'topics', year:params.get('year'), node:node.value, q:q.value}));
+  history.replaceState(null, '', address({type:params.get('type') || 'topics', year:form.dataset.year, node:node.value, q:q.value}));
   render();
 }
 form.onsubmit = e => { e.preventDefault(); filter(); };
 form.onreset = e => {
   e.preventDefault();
-  history.replaceState(null, '', address({type:node.dataset.type}));
+  history.replaceState(null, '', address({type:node.dataset.type, year:form.dataset.year}));
   render();
   q.focus();
 };
