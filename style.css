@@ -105,3 +105,64 @@ footer { padding-top: 22px }
   h2 { font-size: 18px }
   .full, .reply, .preview { font-size: 16px }
 }
+
+/* Keep the compact horizontal navigation on narrow screens. */
+#years small { display: none }
+@media (min-width: 960px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 40px;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding-top: 24px;
+  }
+  .rail {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-right: 30px;
+    border-right: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail #years, .rail #categories {
+    display: block;
+    margin: 0;
+    border: none;
+    overflow: visible;
+    font-size: 15px;
+  }
+  .rail #years > a, .rail #categories > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    line-height: 38px;
+    padding: 0 10px 0 16px;
+    color: var(--muted);
+    text-decoration: none;
+    outline-offset: -2px;
+  }
+  .rail #years small, .rail #categories small {
+    display: inline;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .rail #years a[aria-current], .rail #categories a[aria-current] {
+    box-shadow: inset 2px 0 var(--blue);
+    color: var(--blue);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .rail nav a:hover { color: var(--blue) }
+  .date-year { display: none }
+  .feed { min-width: 0 }
+  body { width: min(1040px, 100% - 48px); padding-top: 36px }
+  .rail #categories { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line) }
+  .full, .reply { font-size: 16px; line-height: 1.75 }
+  article { padding: 20px 0 26px }
+  #status { padding: 8px 0 0 }
+}

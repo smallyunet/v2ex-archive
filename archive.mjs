@@ -110,7 +110,8 @@ function entry(row, type, related) {
   const meta = el('header', '', 'meta');
   const stamp = link('', address({type}, article.id));
   stamp.title = '此条归档的永久链接';
-  const time = el('time', row.date.slice(0, 10).replaceAll('-', '.'));
+  const time = el('time');
+  time.append(el('span', row.date.slice(0, 4) + '.', 'date-year'), row.date.slice(5, 10).replace('-', '.'));
   time.dateTime = row.date.replace(' ', 'T').replace(' ', '');
   time.title = row.date;
   stamp.append(time);
@@ -157,6 +158,7 @@ function render() {
   }
   $('#years').replaceChildren(...years.map(value => {
     const a = link(value, address({type, year:value, q:q.value, node:activeNode}));
+    a.append(el('small', String(rows.filter(row => row.date.startsWith(value)).length)));
     if (year === value) a.setAttribute('aria-current', 'page');
     return a;
   }));
@@ -207,6 +209,7 @@ document.addEventListener('click', e => {
   } else if (a.matches('nav a, .actions a')) {
     e.preventDefault();
     const isYear = a.closest('#years');
+    if (a.closest('.rail') && matchMedia('(min-width: 960px)').matches) window.scrollTo(0, 0);
     history.pushState(null, '', a.href);
     render();
     if (isYear) $('#years [aria-current]').focus({preventScroll:true});
